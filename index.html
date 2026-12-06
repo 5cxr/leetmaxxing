@@ -9,34 +9,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f2ede2; --paper-2: #ebe4d6; --card: #f7f3ea; --ink: #15130f; --mut: #7d7466; --rule: #d6cdbb; --rule-2: #c4b9a3;
-    --acc: #ff4b17; --acc-ink: #fff4ee; --acc-soft: rgba(255, 75, 23, .1);
-    --easy: #4d7c22; --med: #c78a0c; --hard: #b8241b;
-    --done: #15130f; --cell: #ddd4c2;
-    --grain-op: .35;
+    color-scheme: light;
+    --paper: #ececea; --paper-2: #e3e3e0; --card: #f6f6f4; --ink: #0a0a0a; --mut: #76767a; --rule: #d6d6d2; --rule-2: #bdbdb8;
+    --acc: #ff2d87; --acc-ink: #fff; --acc-soft: rgba(255, 45, 135, .08);
+    --easy: #14a06a; --med: #e08a00; --hard: #e0222c;
+    --done: #0a0a0a; --cell: #d7d7d3;
+    --grain-op: .3;
     --disp: "Big Shoulders Display", Impact, sans-serif;
     --body: "Instrument Sans", system-ui, sans-serif;
     --serif: "Instrument Serif", Georgia, serif;
     --mono: "JetBrains Mono", ui-monospace, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #11100d; --paper-2: #181612; --card: #16140f; --ink: #efe8d8; --mut: #8f8676; --rule: #2a2720; --rule-2: #3a362c;
-      --acc: #ff6a3d; --acc-ink: #1a0b05; --acc-soft: rgba(255, 106, 61, .12);
-      --easy: #8cc152; --med: #f0b43c; --hard: #ff5a4a;
-      --done: #efe8d8; --cell: #26231c;
-      --grain-op: .5;
-    }
   }
 
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
   body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 var(--body); overflow-x: hidden; }
   body::before { /* grain */
-    content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--grain-op); mix-blend-mode: multiply;
+    content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: var(--grain-op);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  @media (prefers-color-scheme: dark) { body::before { mix-blend-mode: screen; } }
   a { color: inherit; text-decoration: none; }
   ::selection { background: var(--acc); color: var(--acc-ink); }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 120px; }
@@ -46,8 +37,9 @@
            font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
   .strip span:nth-child(2) { color: var(--acc); }
   .mast { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; padding: 28px 0 26px; border-bottom: 1px solid var(--rule-2); }
-  .title { font: 900 clamp(64px, 12vw, 156px)/.82 var(--disp); text-transform: uppercase; letter-spacing: -.01em; margin: 0; }
+  .title { font: 900 clamp(48px, 9.6vw, 128px)/.82 var(--disp); text-transform: uppercase; letter-spacing: -.01em; margin: 0; white-space: nowrap; }
   .title em { font-style: normal; color: var(--acc); }
+  .title .xx { color: transparent; -webkit-text-stroke: 2px var(--ink); }
   .deck { font: italic 22px/1.25 var(--serif); color: var(--mut); margin: 14px 0 0; max-width: 34ch; }
   .deck b { font-style: normal; font-weight: 400; color: var(--ink); }
 
@@ -208,7 +200,7 @@
 
   <header class="mast">
     <div>
-      <h1 class="title">Leet<em>max</em><br>xing</h1>
+      <h1 class="title">Leet<em>ma</em><span class="xx">xx</span>ing</h1>
       <p class="deck" id="deck"></p>
     </div>
     <div class="score">
